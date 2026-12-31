@@ -1,3 +1,4 @@
+import { renderUceCopyrightFallback } from "../src/lib/copyright-years.mjs";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -93,7 +94,8 @@ const escapeHtml = (value) => String(value)
   .replaceAll("'", '&#039;');
 const serializeJsonLd = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
-const html = await readFile(distIndex, "utf8");
+const html = renderUceCopyrightFallback(await readFile(distIndex, "utf8"));
+await writeFile(distIndex, html, "utf8");
 
 const replaceMeta = (source, pattern, replacement) => source.replace(pattern, replacement);
 

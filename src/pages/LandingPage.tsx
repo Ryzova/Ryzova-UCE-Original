@@ -1,3 +1,4 @@
+import { copyrightYears } from "@/lib/copyright-years.mjs";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
@@ -539,7 +540,7 @@ export function LandingPage() {
               Ryzova UCE is free and open source, built for developers and teams.
             </p>
             <p className="mt-1 text-muted-foreground">Licensed under Mozilla Public License 2.0 (MPL 2.0).</p>
-            <p className="mt-1 text-xs text-muted-foreground">Ryzova UCE™ — Copyright © 2026 Ryzova — Licensed under MPL 2.0</p>
+            <p className="mt-1 text-xs text-muted-foreground">Ryzova UCE™ — Copyright © {copyrightYears()} Ryzova — Licensed under MPL 2.0</p>
           </div>
           <Button variant="outline" asChild className="gap-2">
             <a
@@ -593,6 +594,7 @@ export function LandingPage() {
               Ryzova™
             </a>{" "}
             · Trust First philosophy · v{UCE_VERSION}
+            <span className="block">© {copyrightYears()} Ryzova · MPL 2.0</span>
           </p>
           <div className="flex items-center gap-4 text-xs text-muted-foreground">
             <a

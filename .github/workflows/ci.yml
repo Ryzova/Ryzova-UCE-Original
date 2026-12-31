@@ -28,6 +28,9 @@ jobs:
       - name: Typecheck and lint
         run: npm run check
 
+      - name: Copyright year-range regression
+        run: node --test scripts/test-copyright-years.mjs
+
       - name: Production build
         run: npm run build
 
