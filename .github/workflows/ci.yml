@@ -22,23 +22,6 @@ jobs:
           node-version: 20
           cache: npm
 
-      # Temporary receiver-side dependency resolution; removed when generated lock is committed.
-      - name: Resolve patched React Router lockfile in isolation
-        shell: bash
-        run: |
-          set -euo pipefail
-          work="$(mktemp -d)"
-          cp package.json package-lock.json "$work/"
-          (
-            cd "$work"
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-exact react-router-dom@7.18.5
-            node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync("package.json")); const l=JSON.parse(fs.readFileSync("package-lock.json")); console.log("ROUTER_LOCK_METADATA="+JSON.stringify({requested:p.dependencies["react-router-dom"],root:l.packages[""].dependencies["react-router-dom"],router:l.packages["node_modules/react-router"],dom:l.packages["node_modules/react-router-dom"]}));'
-            npm audit --omit=dev
-          )
-          diff -u package.json "$work/package.json" || test "$?" -eq 1
-          diff -u package-lock.json "$work/package-lock.json" || test "$?" -eq 1
-          rm -rf "$work"
-
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
